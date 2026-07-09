@@ -32,10 +32,10 @@ class Settings(BaseSettings):
     llm_wrapper_url: str = Field(
         default="https://llm-wrapper-741152993481.asia-south1.run.app/llm/query"
     )
-    # Assessment token; override with env var LLM_API_TOKEN in real use.
-    llm_api_token: str = Field(
-        default="lw_K-VaGgXN4F7GVRMcyDh0rWTP-6gKq0tw-g5vMGibmv4"
-    )
+    # Never hard-code secrets in source. The token is supplied at runtime via the
+    # LLM_API_TOKEN environment variable (see .env.example). Empty by default so a
+    # missing token fails loudly rather than leaking a credential into the repo.
+    llm_api_token: str = Field(default="")
     llm_timeout_seconds: int = 60
     llm_max_retries: int = 2
 

@@ -92,6 +92,11 @@ class LLMService:
 Respond as LoanMate, grounded strictly in the data above."""
 
     def _query(self, prompt: str) -> str:
+        if not self._token:
+            raise LLMServiceError(
+                "LLM API token not configured. Set LLM_API_TOKEN in your .env "
+                "(see .env.example)."
+            )
         body = json.dumps({
             "prompt": prompt,
             "metadata": {"client": "loan-advisor-chatbot"},

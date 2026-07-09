@@ -24,11 +24,12 @@ uvicorn app.main:app --reload --port 8077
 
 Open **http://localhost:8077** for the chat UI, or **/docs** for interactive API docs.
 
-Configuration is via environment / `.env` (see `.env.example`) — copy and edit if you want
-to override the LLM token or endpoint:
+Configuration is via environment / `.env` (see `.env.example`). **The LLM API token is
+not committed to the repo** (security best practice) — set it before running:
 
 ```bash
 cp .env.example .env
+# then edit .env and paste the token from the assessment email into LLM_API_TOKEN
 ```
 
 Run the test suite (offline — the LLM is stubbed):
